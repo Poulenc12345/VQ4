@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video-Q Test</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .instructions {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .video-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .video-player {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background-color: #000;
+        }
+        
+        .video-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .video-timer {
+            margin: 0 10px;
+        }
+        
+        .quiz-section {
+            margin-bottom: 20px;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            background-color: #f8f9fa;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            border: 2px solid #dce4ec;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        .option:hover {
+            background-color: #f0f7ff;
+            transform: translateY(-2px);
+        }
+        
+        .option.selected {
+            border-color: #3498db;
+            background-color: #e3f2fd;
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 25px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .submit-btn:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .reset-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .positive-feedback {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .negative-feedback {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            display: none;
+        }
+        
+        .result-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 20px;
+            text-align: center;
+        }
+        
+        .score-display {
+            text-align: center;
+            font-size: 24px;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .results-details {
+            margin-top: 20px;
+        }
+        
+        .part-result {
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .part-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .correct-answer {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .incorrect-answer {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Video-Q Test</h1>
+            <p class="instructions">Watch each video and answer the questions below it</p>
+        </header>
+        
+        <!-- Part 1 -->
+        <div class="video-section" id="part1">
+            <h2>Part 1: Business Video</h2>
+            <video class="video-player" controls>
+                <source src="cool1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-info">
+                <span class="video-timer">0:00 / 0:00</span>
+            </div>
+            
+            <div class="quiz-section">
+                <div class="question">
+                    <div class="question-text">Question 1: Being entrepreneur mostly depends on?</div>
+                    <div class="options">
+                        <div class="option" data-part="1" data-question="1" data-option="A">
+                            <span class="option-letter">A</span>
+                            success
+                        </div>
+                        <div class="option" data-part="1" data-question="1" data-option="B">
+                            <span class="option-letter">B</span>
+                            strategies
+                        </div>
+                        <div class="option" data-part="1" data-question="1" data-option="C">
+                            <span class="option-letter">C</span>
+                            mindset
+                        </div>
+                        <div class="option" data-part="1" data-question="1" data-option="D">
+                            <span class="option-letter">D</span>
+                            mechanics
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 2: What does she know a lot?</div>
+                    <div class="options">
+                        <div class="option" data-part="1" data-question="2" data-option="A">
+                            <span class="option-letter">A</span>
+                            the economy
+                        </div>
+                        <div class="option" data-part="1" data-question="2" data-option="B">
+                            <span class="option-letter">B</span>
+                            the belief
+                        </div>
+                        <div class="option" data-part="1" data-question="2" data-option="C">
+                            <span class="option-letter">C</span>
+                            the strategies
+                        </div>
+                        <div class="option" data-part="1" data-question="2" data-option="D">
+                            <span class="option-letter">D</span>
+                            the world
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Part 2 -->
+        <div class="video-section" id="part2">
+            <h2>Part 2: Politics Video</h2>
+            <video class="video-player" controls>
+                <source src="cool3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-info">
+                <span class="video-timer">0:00 / 0:00</span>
+            </div>
+            
+            <div class="quiz-section">
+                <div class="question">
+                    <div class="question-text">Question 1: How are women in politics described?</div>
+                    <div class="options">
+                        <div class="option" data-part="2" data-question="1" data-option="A">
+                            <span class="option-letter">A</span>
+                            Fairly new
+                        </div>
+                        <div class="option" data-part="2" data-question="1" data-option="B">
+                            <span class="option-letter">B</span>
+                            Bill
+                        </div>
+                        <div class="option" data-part="2" data-question="1" data-option="C">
+                            <span class="option-letter">C</span>
+                            Remarkable
+                        </div>
+                        <div class="option" data-part="2" data-question="1" data-option="D">
+                            <span class="option-letter">D</span>
+                            Sphere
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 2: what will happen if things remain the same?</div>
+                    <div class="options">
+                        <div class="option" data-part="2" data-question="2" data-option="A">
+                            <span class="option-letter">A</span>
+                            women are target
+                        </div>
+                        <div class="option" data-part="2" data-question="2" data-option="B">
+                            <span class="option-letter">B</span>
+                            women will give up
+                        </div>
+                        <div class="option" data-part="2" data-question="2" data-option="C">
+                            <span class="option-letter">C</span>
+                            women won't participate a lot
+                        </div>
+                        <div class="option" data-part="2" data-question="2" data-option="D">
+                            <span class="option-letter">D</span>
+                            women will be in sphere
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Part 3 -->
+        <div class="video-section" id="part3">
+            <h2>Part 3: Education Video</h2>
+            <video class="video-player" controls>
+                <source src="cool2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-info">
+                <span class="video-timer">0:00 / 0:00</span>
+            </div>
+            
+            <div class="quiz-section">
+                <div class="question">
+                    <div class="question-text">Question 1: What doesn't investing girls' education mean?</div>
+                    <div class="options">
+                        <div class="option" data-part="3" data-question="1" data-option="A">
+                            <span class="option-letter">A</span>
+                            strategy
+                        </div>
+                        <div class="option" data-part="3" data-question="1" data-option="B">
+                            <span class="option-letter">B</span>
+                            charity
+                        </div>
+                        <div class="option" data-part="3" data-question="1" data-option="C">
+                            <span class="option-letter">C</span>
+                            income
+                        </div>
+                        <div class="option" data-part="3" data-question="1" data-option="D">
+                            <span class="option-letter">D</span>
+                            society
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 2: Girls educations can't</div>
+                    <div class="options">
+                        <div class="option" data-part="3" data-question="2" data-option="A">
+                            <span class="option-letter">A</span>
+                            boost economies
+                        </div>
+                        <div class="option" data-part="3" data-question="2" data-option="B">
+                            <span class="option-letter">B</span>
+                            strenghten society
+                        </div>
+                        <div class="option" data-part="3" data-question="2" data-option="C">
+                            <span class="option-letter">C</span>
+                            fight poverty
+                        </div>
+                        <div class="option" data-part="3" data-question="2" data-option="D">
+                            <span class="option-letter">D</span>
+                            reduce violence
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="submit-btn" id="submit-button">Submit Answers</button>
+            <button class="reset-btn" id="reset-button">Reset All</button>
+        </div>
+        
+        <div class="feedback" id="feedback"></div>
+        
+        <div class="result-container" id="result-container">
+            <div class="result-title">Test Results</div>
+            <div class="score-display" id="score-display">0/6</div>
+            
+            <div class="results-details" id="results-details">
+                <!-- Results will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Correct answers
+        const correctAnswers = {
+            "1": { "1": "C", "2": "C" },
+            "2": { "1": "A", "2": "C" },
+            "3": { "1": "B", "2": "D" }
+        };
+        
+        // User answers
+        let userAnswers = {
+            "1": { "1": null, "2": null },
+            "2": { "1": null, "2": null },
+            "3": { "1": null, "2": null }
+        };
+        
+        let testSubmitted = false;
+        
+        // Initialize video timers
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup video timers
+            setupVideoTimers();
+            
+            // Setup option click handlers
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', handleOptionClick);
+            });
+            
+            // Setup button handlers
+            document.getElementById('submit-button').addEventListener('click', submitTest);
+            document.getElementById('reset-button').addEventListener('click', resetTest);
+            
+            // Update submit button state
+            updateSubmitButton();
+        });
+        
+        function setupVideoTimers() {
+            document.querySelectorAll('.video-player').forEach(video => {
+                const timer = video.parentElement.querySelector('.video-timer');
+                
+                video.addEventListener('loadedmetadata', function() {
+                    const duration = formatTime(video.duration);
+                    timer.textContent = `0:00 / ${duration}`;
+                });
+                
+                video.addEventListener('timeupdate', function() {
+                    const currentTime = formatTime(video.currentTime);
+                    const duration = formatTime(video.duration);
+                    timer.textContent = `${currentTime} / ${duration}`;
+                });
+            });
+        }
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        function handleOptionClick() {
+            if (testSubmitted) return;
+            
+            const part = this.getAttribute('data-part');
+            const question = this.getAttribute('data-question');
+            const option = this.getAttribute('data-option');
+            
+            // Store user answer
+            userAnswers[part][question] = option;
+            
+            // Update visual selection
+            // Deselect all options for this question
+            const questionOptions = document.querySelectorAll(`.option[data-part="${part}"][data-question="${question}"]`);
+            questionOptions.forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Select clicked option
+            this.classList.add('selected');
+            
+            // Update submit button
+            updateSubmitButton();
+        }
+        
+        function updateSubmitButton() {
+            const submitBtn = document.getElementById('submit-button');
+            let allAnswered = true;
+            
+            // Check if all questions are answered
+            for (let part in userAnswers) {
+                for (let question in userAnswers[part]) {
+                    if (userAnswers[part][question] === null) {
+                        allAnswered = false;
+                        break;
+                    }
+                }
+                if (!allAnswered) break;
+            }
+            
+            submitBtn.disabled = !allAnswered;
+        }
+        
+        function submitTest() {
+            if (testSubmitted) return;
+            
+            testSubmitted = true;
+            
+            // Calculate score
+            let score = 0;
+            let totalQuestions = 0;
+            
+            for (let part in correctAnswers) {
+                for (let question in correctAnswers[part]) {
+                    totalQuestions++;
+                    if (userAnswers[part][question] === correctAnswers[part][question]) {score++;
+                    }
+                }
+            }
+            
+            // Display results
+            displayResults(score, totalQuestions);
+            
+            // Block further interaction
+            document.querySelectorAll('.option').forEach(option => {
+                option.style.pointerEvents = 'none';
+                
+                const part = option.getAttribute('data-part');
+                const question = option.getAttribute('data-question');
+                const optionLetter = option.getAttribute('data-option');
+                const isCorrect = correctAnswers[part][question] === optionLetter;
+                const isSelected = userAnswers[part][question] === optionLetter;
+                
+                if (isCorrect) {
+                    option.style.borderColor = '#27ae60';
+                } else if (isSelected && !isCorrect) {
+                    option.style.borderColor = '#e74c3c';
+                }
+            });
+            
+            // Disable submit button
+            document.getElementById('submit-button').disabled = true;
+            
+            // Show feedback
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const feedback = document.getElementById('feedback');
+            
+            if (percentage === 100) {
+                feedback.textContent = "Perfect! All answers are correct! 🎉";
+                feedback.className = "feedback positive-feedback";
+            } else if (percentage >= 70) {
+                feedback.textContent = "Good job! Most answers are correct.";
+                feedback.className = "feedback positive-feedback";
+            } else {
+                feedback.textContent = "Try watching the videos again and retake the test.";
+                feedback.className = "feedback negative-feedback";
+            }
+            
+            feedback.style.display = "block";
+        }
+        
+        function displayResults(score, totalQuestions) {
+            // Display score
+            document.getElementById('score-display').textContent = `${score}/${totalQuestions}`;
+            
+            // Display detailed results
+            let resultsHTML = '';
+            
+            for (let part in correctAnswers) {
+                let partScore = 0;
+                let partQuestions = Object.keys(correctAnswers[part]).length;
+                
+                for (let question in correctAnswers[part]) {
+                    if (userAnswers[part][question] === correctAnswers[part][question]) {
+                        partScore++;
+                    }
+                }
+                
+                const partTitles = {
+                    "1": "Part 1: Business Video",
+                    "2": "Part 2: Education Video",
+                    "3": "Part 3: Politics Video"
+                };
+                
+                resultsHTML += `
+                    <div class="part-result">
+                        <div class="part-title">${partTitles[part]} (${partScore}/${partQuestions})</div>
+                        <div>Question 1: <span class="${userAnswers[part]["1"] === correctAnswers[part]["1"] ? 'correct-answer' : 'incorrect-answer'}">Your answer: ${userAnswers[part]["1"] || "Not answered"}</span> | Correct: ${correctAnswers[part]["1"]}</div>
+                        <div>Question 2: <span class="${userAnswers[part]["2"] === correctAnswers[part]["2"] ? 'correct-answer' : 'incorrect-answer'}">Your answer: ${userAnswers[part]["2"] || "Not answered"}</span> | Correct: ${correctAnswers[part]["2"]}</div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('results-details').innerHTML = resultsHTML;
+            
+            // Show result container
+            document.getElementById('result-container').style.display = "block";
+            
+            // Scroll to results
+            document.getElementById('result-container').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetTest() {
+            // Reset answers
+            userAnswers = {
+                "1": { "1": null, "2": null },
+                "2": { "1": null, "2": null },
+                "3": { "1": null, "2": null }
+            };
+            
+            testSubmitted = false;
+            
+            // Reset visual selections
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+                option.style.pointerEvents = 'auto';
+                option.style.borderColor = '';
+            });
+            
+            // Reset videos
+            document.querySelectorAll('.video-player').forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+            
+            // Reset UI
+            document.getElementById('submit-button').disabled = false;
+            document.getElementById('feedback').style.display = "none";
+            document.getElementById('result-container').style.display = "none";
+            
+            // Update submit button
+            updateSubmitButton();
+        }
+    </script>
+</body>
+</html>
